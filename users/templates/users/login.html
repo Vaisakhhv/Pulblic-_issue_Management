@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Citizen Login</title>
+</head>
+<body>
+
+    <h2>Citizen Login</h2>
+
+    <!-- Login Form -->
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <hr>
+
+    <!-- Logout Form -->
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>
