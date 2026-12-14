@@ -131,12 +131,12 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+LOGIN_URL = '/users/login/'
 
-LOGIN_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = '/complaints/dashboard/'
+
 LOGOUT_REDIRECT_URL = '/users/login/'
 
 MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
-
-LOGIN_URL = '/users/login/'
