@@ -101,6 +101,9 @@ def track_complaint(request):
 @login_required
 def staff_dashboard(request):
 
+    if not request.user.is_staff:
+        return redirect('citizen_dashboard')
+
     complaints = Complaint.objects.filter(
         department__isnull=False
     ).order_by(
@@ -142,5 +145,9 @@ def update_complaint_status(request, complaint_id):
         if new_status in valid_statuses:
             complaint.status = new_status
             complaint.save()
+
+
+            print("COMPLAINT ID:", complaint.id)
+            print("UPDATED STATUS:", complaint.status)
 
     return redirect('staff_dashboard')

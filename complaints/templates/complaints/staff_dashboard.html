@@ -3,44 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Department Staff Dashboard</title>
+    <title>Staff Dashboard - PublicTrack</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
         body {
             background: #f4f7fb;
+            font-family: Arial, sans-serif;
         }
 
         .sidebar {
             min-height: 100vh;
-            background: #172554;
+            background: #142d4e;
             color: white;
             padding: 25px 15px;
         }
 
-        .sidebar a {
-            display: block;
-            color: #dbeafe;
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 8px;
+        .sidebar h3 {
+            font-weight: bold;
+            margin-bottom: 30px;
         }
 
-        .sidebar a:hover {
-            background: #2563eb;
+        .sidebar a {
+            display: block;
+            color: #dce6f2;
+            text-decoration: none;
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #294b73;
             color: white;
+        }
+
+        .sidebar i {
+            margin-right: 10px;
         }
 
         .main-content {
             padding: 35px;
         }
 
-        .card {
+        .page-title {
+            font-weight: bold;
+            color: #172b4d;
+        }
+
+        .content-card {
             border: none;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .table thead th {
+            background: #edf2f8;
+            color: #263b53;
+            padding: 15px;
+            white-space: nowrap;
+        }
+
+        .table td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .update-form {
+            min-width: 145px;
+        }
+
+        .priority-badge {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 767px) {
+            .sidebar {
+                min-height: auto;
+            }
+
+            .main-content {
+                padding: 20px 12px;
+            }
         }
     </style>
 </head>
@@ -50,33 +101,53 @@
 <div class="container-fluid">
     <div class="row">
 
+        <!-- Sidebar -->
         <div class="col-md-2 sidebar">
-            <h4>PublicTrack</h4>
+
+            <h3>
+                <i class="bi bi-building"></i> PublicTrack
+            </h3>
+
             <hr>
 
-            <a href="{% url 'staff_dashboard' %}">Staff Dashboard</a>
-            <a href="{% url 'track_complaint' %}">Track Complaints</a>
+            <a href="{% url 'staff_dashboard' %}" class="active">
+                <i class="bi bi-speedometer2"></i> Staff Dashboard
+            </a>
+
+            <a href="{% url 'track_complaint' %}">
+                <i class="bi bi-geo-alt"></i> Track Complaints
+            </a>
 
             <form method="POST" action="{% url 'logout' %}">
                 {% csrf_token %}
-                <button class="btn btn-danger w-100 mt-3">
-                    Logout
+                <button type="submit" class="btn btn-danger w-100 mt-4">
+                    <i class="bi bi-box-arrow-right"></i> Logout
                 </button>
             </form>
+
         </div>
 
+        <!-- Main Content -->
         <div class="col-md-10 main-content">
 
-            <h2>Department Staff Dashboard</h2>
+            <h2 class="page-title">
+                <i class="bi bi-speedometer2 text-primary"></i>
+                Department Staff Dashboard
+            </h2>
+
             <p class="text-muted">
-                View complaints assigned to departments.
+                View assigned complaints and update their progress.
             </p>
 
-            <div class="card p-4 mt-4">
+            <div class="card content-card mt-4">
 
-                <h5>Assigned Complaints</h5>
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-clipboard-check"></i>
+                    Assigned Complaints
+                </h5>
 
-                <div class="table-responsive mt-3">
+                <div class="table-responsive">
+
                     <table class="table table-hover">
 
                         <thead>
@@ -86,55 +157,109 @@
                                 <th>Department</th>
                                 <th>Location</th>
                                 <th>Priority</th>
-                                <th>Status</th>
+                                <th>Status Update</th>
                             </tr>
                         </thead>
 
                         <tbody>
+
                             {% for complaint in complaints %}
+
                             <tr>
-                                <td>{{ complaint.title }}</td>
-                                <td>{{ complaint.category }}</td>
-                                <td>{{ complaint.department }}</td>
-                                <td>{{ complaint.location }}</td>
+
+                                <td class="fw-bold">
+                                    {{ complaint.title }}
+                                </td>
+
+                                <td>
+                                    {{ complaint.category }}
+                                </td>
+
+                                <td>
+                                    {{ complaint.department }}
+                                </td>
+
+                                <td>
+                                    <i class="bi bi-geo-alt text-primary"></i>
+                                    {{ complaint.location }}
+                                </td>
+
                                 <td>
                                     {% if complaint.group %}
-                                        {{ complaint.group.priority }}
+                                        {% if complaint.group.priority == 'High' %}
+                                            <span class="badge bg-danger priority-badge">High</span>
+                                        {% elif complaint.group.priority == 'Medium' %}
+                                            <span class="badge bg-warning text-dark priority-badge">Medium</span>
+                                        {% else %}
+                                            <span class="badge bg-success priority-badge">Low</span>
+                                        {% endif %}
                                     {% else %}
-                                        Low
+                                        <span class="badge bg-success priority-badge">Low</span>
                                     {% endif %}
                                 </td>
+
                                 <td>
-                                  <form method="POST" action="{% url 'update_complaint_status' complaint.id %}">
+                                    <form method="POST"
+                                          action="{% url 'update_complaint_status' complaint.id %}"
+                                          class="update-form">
+
                                         {% csrf_token %}
 
                                         <select name="status" class="form-select form-select-sm mb-2">
-                                            <option value="Assigned">Assigned</option>
-                                            <option value="In Progress">In Progress</option>
-                                            <option value="Resolved">Resolved</option>
-                                            <option value="Rejected">Rejected</option>
+
+                                            <option value="Assigned"
+                                                {% if complaint.status == 'Assigned' %}selected{% endif %}>
+                                                Assigned
+                                            </option>
+
+                                            <option value="In Progress"
+                                                {% if complaint.status == 'In Progress' %}selected{% endif %}>
+                                                In Progress
+                                            </option>
+
+                                            <option value="Resolved"
+                                                {% if complaint.status == 'Resolved' %}selected{% endif %}>
+                                                Resolved
+                                            </option>
+
+                                            <option value="Rejected"
+                                                {% if complaint.status == 'Rejected' %}selected{% endif %}>
+                                                Rejected
+                                            </option>
+
                                         </select>
 
-                                        <button type="submit" class="btn btn-primary btn-sm">
-                                            Update
+                                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                                            <i class="bi bi-check-circle"></i> Update
                                         </button>
+
                                     </form>
                                 </td>
+
                             </tr>
 
                             {% empty %}
+
                             <tr>
-                                <td colspan="6" class="text-center">
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
                                     No assigned complaints found.
                                 </td>
                             </tr>
+
                             {% endfor %}
+
                         </tbody>
 
                     </table>
+
                 </div>
 
             </div>
+
+            <footer class="text-center text-muted mt-4">
+                PublicTrack | Public Issue Resolution and Tracking System
+            </footer>
 
         </div>
 

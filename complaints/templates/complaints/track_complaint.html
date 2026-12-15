@@ -1,307 +1,348 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint - PublicTrack</title>
 
-\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Track Complaint - PublicTrack\</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-```
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
 
-<style>
-    body {
-        background: #f4f7fb;
-        font-family: Arial, sans-serif;
-    }
+        .sidebar {
+            min-height: 100vh;
+            background: #142d4e;
+            color: white;
+            padding: 25px 15px;
+        }
 
-    .sidebar {
-        min-height: 100vh;
-        background: #142d4e;
-        color: white;
-        padding: 25px 15px;
-    }
+        .sidebar h3 {
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
 
-    .sidebar a {
-        display: block;
-        color: #dce6f2;
-        text-decoration: none;
-        padding: 13px;
-        margin: 8px 0;
-        border-radius: 8px;
-    }
+        .sidebar a {
+            display: block;
+            color: #dce6f2;
+            text-decoration: none;
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
 
-    .sidebar a:hover {
-        background: #294b73;
-        color: white;
-    }
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #294b73;
+            color: white;
+        }
 
-    .main-content {
-        padding: 30px;
-    }
+        .sidebar i {
+            margin-right: 10px;
+        }
 
-    .content-card {
-        border: none;
-        border-radius: 14px;
-        padding: 22px;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-    }
+        .main-content {
+            padding: 35px;
+        }
 
-    .progress-tracker {
-        display: flex;
-        align-items: center;
-        min-width: 300px;
-        padding: 10px 0;
-    }
+        .content-card {
+            border: none;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
 
-    .progress-step {
-        text-align: center;
-        flex: 1;
-        font-size: 11px;
-        color: #999;
-    }
+        .page-title {
+            font-weight: bold;
+            color: #172b4d;
+        }
 
-    .progress-step .circle {
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        background: #ddd;
-        margin: 0 auto 7px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-weight: bold;
-    }
+        .table thead th {
+            background: #edf2f8;
+            color: #263b53;
+            padding: 15px;
+            white-space: nowrap;
+        }
 
-    .progress-step.active .circle {
-        background: #198754;
-    }
+        .table td {
+            padding: 15px;
+            vertical-align: middle;
+        }
 
-    .progress-step.active {
-        color: #198754;
-        font-weight: bold;
-    }
+        .progress-tracker {
+            display: flex;
+            align-items: center;
+            min-width: 400px;
+            padding: 15px 10px;
+        }
 
-    .progress-line {
-        height: 4px;
-        background: #ddd;
-        flex: 1;
-        margin-top: -20px;
-    }
+        .progress-step {
+            text-align: center;
+            flex: 1;
+            font-size: 12px;
+            color: #999;
+        }
 
-    .progress-line.active {
-        background: #198754;
-    }
+        .progress-step .circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
 
-    .table th {
-        white-space: nowrap;
-    }
+        .progress-step.active {
+            color: #198754;
+            font-weight: bold;
+        }
 
-    .table td {
-        vertical-align: middle;
-    }
-</style>
-```
+        .progress-step.active .circle {
+            background: #198754;
+        }
 
-\</head>
+        .progress-line {
+            height: 4px;
+            background: #ddd;
+            flex: 1;
+            margin-top: -22px;
+        }
 
-\<body>
+        .progress-line.active {
+            background: #198754;
+        }
 
-\<div class="container-fluid">     \<div class="row">
+        .tracking-row {
+            background: #f8fafc;
+        }
 
-```
-    <!-- Sidebar -->
-    <div class="col-md-2 sidebar">
+        @media (max-width: 767px) {
+            .sidebar {
+                min-height: auto;
+            }
 
-        <h4>PublicTrack</h4>
-        <hr>
+            .main-content {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+</head>
 
-        <a href="{% url 'citizen_dashboard' %}">Dashboard</a>
+<body>
 
-        <a href="{% url 'submit_complaint' %}">Submit Complaint</a>
+<div class="container-fluid">
+    <div class="row">
 
-        <a href="{% url 'my_complaints' %}">My Complaints</a>
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
 
-        <a href="{% url 'track_complaint' %}">Track Complaint</a>
+            <h3>
+                <i class="bi bi-building"></i> PublicTrack
+            </h3>
 
-        <form method="POST" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger w-100 mt-4">
-                Logout
-            </button>
-        </form>
+            <hr>
 
-    </div>
+            <a href="{% url 'citizen_dashboard' %}">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
 
-    <!-- Main Content -->
-    <div class="col-md-10 main-content">
+            <a href="{% url 'submit_complaint' %}">
+                <i class="bi bi-plus-circle"></i> Submit Complaint
+            </a>
 
-        <h2>Track Your Complaints</h2>
+            <a href="{% url 'my_complaints' %}">
+                <i class="bi bi-list-ul"></i> My Complaints
+            </a>
 
-        <p class="text-muted">
-            Check the current progress of your reported issues.
-        </p>
+            <a href="{% url 'track_complaint' %}" class="active">
+                <i class="bi bi-geo-alt"></i> Track Complaint
+            </a>
 
-        <div class="card content-card mt-4">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger w-100 mt-4">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+            </form>
 
-            <h5 class="mb-4">Complaint Tracking</h5>
+        </div>
 
-            <div class="table-responsive">
+        <!-- Main Content -->
+        <div class="col-md-10 main-content">
 
-                <table class="table table-hover">
+            <h2 class="page-title">
+                <i class="bi bi-geo-alt text-primary"></i>
+                Track Your Complaints
+            </h2>
 
-                    <thead>
-                        <tr>
-                            <th>Complaint</th>
-                            <th>Category</th>
-                            <th>Location</th>
-                            <th>Status</th>
-                            <th>Priority</th>
-                            <th>Submitted Date</th>
-                        </tr>
-                    </thead>
+            <p class="text-muted">
+                Check the current progress of your reported public issues.
+            </p>
 
-                    <tbody>
+            <div class="card content-card mt-4">
 
-                        {% for complaint in complaints %}
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-clock-history"></i>
+                        Complaint Tracking History
+                    </h5>
 
-                        <tr>
+                    <a href="{% url 'submit_complaint' %}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> New Complaint
+                    </a>
+                </div>
 
-                            <td>{{ complaint.title }}</td>
+                <div class="table-responsive">
 
-                            <td>{{ complaint.category }}</td>
+                    <table class="table table-hover">
 
-                            <td>{{ complaint.location }}</td>
+                        <thead>
+                            <tr>
+                                <th>Complaint</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Submitted Date</th>
+                            </tr>
+                        </thead>
 
-                            <td>
-                                {% if complaint.status == 'Resolved' %}
-                                    <span class="badge bg-success">Resolved</span>
+                        <tbody>
 
-                                {% elif complaint.status == 'Rejected' %}
-                                    <span class="badge bg-danger">Rejected</span>
+                            {% for complaint in complaints %}
 
-                                {% elif complaint.status == 'In Progress' %}
-                                    <span class="badge bg-primary">In Progress</span>
+                            <tr>
+                                <td class="fw-bold">{{ complaint.title }}</td>
 
-                                {% elif complaint.status == 'Assigned' %}
-                                    <span class="badge bg-warning text-dark">Assigned</span>
+                                <td>{{ complaint.category }}</td>
 
-                                {% else %}
-                                    <span class="badge bg-secondary">Submitted</span>
-                                {% endif %}
-                            </td>
+                                <td>{{ complaint.location }}</td>
 
-                            <td>
-                                {% if complaint.group %}
-                                    {% if complaint.group.priority == 'High' %}
-                                        <span class="badge bg-danger">High</span>
-                                    {% elif complaint.group.priority == 'Medium' %}
-                                        <span class="badge bg-warning text-dark">Medium</span>
+                                <td>
+                                    {% if complaint.status == 'Resolved' %}
+                                        <span class="badge bg-success">Resolved</span>
+                                    {% elif complaint.status == 'Rejected' %}
+                                        <span class="badge bg-danger">Rejected</span>
+                                    {% elif complaint.status == 'In Progress' %}
+                                        <span class="badge bg-primary">In Progress</span>
+                                    {% elif complaint.status == 'Assigned' %}
+                                        <span class="badge bg-warning text-dark">Assigned</span>
                                     {% else %}
-                                        <span class="badge bg-success">Low</span>
+                                        <span class="badge bg-secondary">Submitted</span>
                                     {% endif %}
-                                {% else %}
-                                    Not grouped
-                                {% endif %}
-                            </td>
+                                </td>
 
-                            <td>
-                                {{ complaint.created_at|date:"d M Y" }}
-                            </td>
+                                <td>
+                                    {% if complaint.group %}
+                                        {% if complaint.group.priority == 'High' %}
+                                            <span class="badge bg-danger">High</span>
+                                        {% elif complaint.group.priority == 'Medium' %}
+                                            <span class="badge bg-warning text-dark">Medium</span>
+                                        {% else %}
+                                            <span class="badge bg-success">Low</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted">Not grouped</span>
+                                    {% endif %}
+                                </td>
 
-                        </tr>
+                                <td>{{ complaint.created_at|date:"d M Y" }}</td>
+                            </tr>
 
-                        <tr>
-                            <td colspan="6">
+                            <tr class="tracking-row">
+                                <td colspan="6">
 
-                                {% if complaint.status == 'Rejected' %}
+                                    {% if complaint.status == 'Rejected' %}
 
-                                    <div class="alert alert-danger mb-2">
-                                        This complaint has been rejected.
-                                    </div>
-
-                                {% else %}
-
-                                    <div class="progress-tracker">
-
-                                        <!-- Submitted -->
-                                        <div class="progress-step active">
-                                            <div class="circle">1</div>
-                                            Submitted
+                                        <div class="alert alert-danger mb-2">
+                                            <i class="bi bi-x-circle"></i>
+                                            This complaint has been rejected.
                                         </div>
 
-                                        <div class="progress-line
-                                            {% if complaint.status == 'Assigned' or complaint.status == 'In Progress' or complaint.status == 'Resolved' %}
-                                                active
-                                            {% endif %}">
+                                    {% else %}
+
+                                        <div class="progress-tracker">
+
+                                            <!-- Submitted -->
+                                            <div class="progress-step active">
+                                                <div class="circle">1</div>
+                                                Submitted
+                                            </div>
+
+                                            <div class="progress-line
+                                                {% if complaint.status == 'Assigned' or complaint.status == 'In Progress' or complaint.status == 'Resolved' %}active{% endif %}">
+                                            </div>
+
+                                            <!-- Assigned -->
+                                            <div class="progress-step
+                                                {% if complaint.status == 'Assigned' or complaint.status == 'In Progress' or complaint.status == 'Resolved' %}active{% endif %}">
+                                                <div class="circle">2</div>
+                                                Assigned
+                                            </div>
+
+                                            <div class="progress-line
+                                                {% if complaint.status == 'In Progress' or complaint.status == 'Resolved' %}active{% endif %}">
+                                            </div>
+
+                                            <!-- In Progress -->
+                                            <div class="progress-step
+                                                {% if complaint.status == 'In Progress' or complaint.status == 'Resolved' %}active{% endif %}">
+                                                <div class="circle">3</div>
+                                                In Progress
+                                            </div>
+
+                                            <div class="progress-line
+                                                {% if complaint.status == 'Resolved' %}active{% endif %}">
+                                            </div>
+
+                                            <!-- Resolved -->
+                                            <div class="progress-step
+                                                {% if complaint.status == 'Resolved' %}active{% endif %}">
+                                                <div class="circle">4</div>
+                                                Resolved
+                                            </div>
+
                                         </div>
 
-                                        <!-- Assigned -->
-                                        <div class="progress-step
-                                            {% if complaint.status == 'Assigned' or complaint.status == 'In Progress' or complaint.status == 'Resolved' %}
-                                                active
-                                            {% endif %}">
-                                            <div class="circle">2</div>
-                                            Assigned
-                                        </div>
+                                    {% endif %}
 
-                                        <div class="progress-line
-                                            {% if complaint.status == 'In Progress' or complaint.status == 'Resolved' %}
-                                                active
-                                            {% endif %}">
-                                        </div>
+                                </td>
+                            </tr>
 
-                                        <!-- In Progress -->
-                                        <div class="progress-step
-                                            {% if complaint.status == 'In Progress' or complaint.status == 'Resolved' %}
-                                                active
-                                            {% endif %}">
-                                            <div class="circle">3</div>
-                                            In Progress
-                                        </div>
+                            {% empty %}
 
-                                        <div class="progress-line
-                                            {% if complaint.status == 'Resolved' %}
-                                                active
-                                            {% endif %}">
-                                        </div>
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                    No complaints available to track.
+                                </td>
+                            </tr>
 
-                                        <!-- Resolved -->
-                                        <div class="progress-step
-                                            {% if complaint.status == 'Resolved' %}
-                                                active
-                                            {% endif %}">
-                                            <div class="circle">4</div>
-                                            Resolved
-                                        </div>
+                            {% endfor %}
 
-                                    </div>
+                        </tbody>
 
-                                {% endif %}
+                    </table>
 
-                            </td>
-                        </tr>
-
-                        {% empty %}
-
-                        <tr>
-                            <td colspan="6" class="text-center text-muted">
-                                No complaints available to track.
-                            </td>
-                        </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
-
+                </div>
             </div>
+
+            <footer class="text-center text-muted mt-4">
+                PublicTrack | Public Issue Resolution and Tracking System
+            </footer>
+
         </div>
 
     </div>
-
 </div>
-```
 
-\</div>
-
-\</body>
-\</html>
+</body>
+</html>
